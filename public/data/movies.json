@@ -1,0 +1,134 @@
+[
+  {
+    "id": "mov-101",
+    "title": "Arrival",
+    "year": 2016,
+    "genre": "Sci-Fi",
+    "director": "Denis Villeneuve",
+    "runtimeMinutes": 116,
+    "rating": 8.0,
+    "status": "Watchlist",
+    "notes": "Rewatch for cinematography and sound design."
+  },
+  {
+    "id": "mov-102",
+    "title": "Past Lives",
+    "year": 2023,
+    "genre": "Drama",
+    "director": "Celine Song",
+    "runtimeMinutes": 106,
+    "rating": 7.8,
+    "status": "Watched",
+    "notes": "Quiet, thoughtful pacing; great dialogue."
+  },
+  {
+    "id": "mov-103",
+    "title": "Spider-Man: Into the Spider-Verse",
+    "year": 2018,
+    "genre": "Animation",
+    "director": "Bob Persichetti, Peter Ramsey, Rodney Rothman",
+    "runtimeMinutes": 117,
+    "rating": 8.4,
+    "status": "Watched",
+    "notes": "Standout comic-book visual style and soundtrack."
+  },
+  {
+    "id": "mov-104",
+    "title": "Knives Out",
+    "year": 2019,
+    "genre": "Mystery",
+    "director": "Rian Johnson",
+    "runtimeMinutes": 130,
+    "rating": 7.9,
+    "status": "Watchlist",
+    "notes": "Fun weekend mystery pick."
+  },
+  {
+    "id": "mov-105",
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "genre": "Comedy",
+    "director": "Wes Anderson",
+    "runtimeMinutes": 99,
+    "rating": 8.1,
+    "status": "Watching",
+    "notes": "Halfway through; symmetrical framing is iconic."
+  },
+  {
+    "id": "mov-106",
+    "title": "Parasite",
+    "year": 2019,
+    "genre": "Thriller",
+    "director": "Bong Joon Ho",
+    "runtimeMinutes": 132,
+    "rating": 8.5,
+    "status": "Watched",
+    "notes": "Sharp tone shifts and tight suspense."
+  },
+  {
+    "id": "mov-107",
+    "title": "Dune: Part Two",
+    "year": 2024,
+    "genre": "Sci-Fi",
+    "director": "Denis Villeneuve",
+    "runtimeMinutes": 166,
+    "rating": 8.5,
+    "status": "Watchlist",
+    "notes": "Plan to watch on a larger screen."
+  },
+  {
+    "id": "mov-108",
+    "title": "Little Women",
+    "year": 2019,
+    "genre": "Drama",
+    "director": "Greta Gerwig",
+    "runtimeMinutes": 135,
+    "rating": 7.8,
+    "status": "Watchlist",
+    "notes": "Warm ensemble cast and non-linear structure."
+  },
+  {
+    "id": "mov-109",
+    "title": "Spirited Away",
+    "year": 2001,
+    "genre": "Animation",
+    "director": "Hayao Miyazaki",
+    "runtimeMinutes": 125,
+    "rating": 8.6,
+    "status": "Watched",
+    "notes": "Classic comfort rewatch."
+  },
+  {
+    "id": "mov-110",
+    "title": "Prisoners",
+    "year": 2013,
+    "genre": "Thriller",
+    "director": "Denis Villeneuve",
+    "runtimeMinutes": 153,
+    "rating": 8.1,
+    "status": "Watchlist",
+    "notes": "High-tension thriller; check mood before starting."
+  },
+  {
+    "id": "mov-111",
+    "title": "The Holdovers",
+    "year": 2023,
+    "genre": "Comedy",
+    "director": "Alexander Payne",
+    "runtimeMinutes": 133,
+    "rating": 7.9,
+    "status": "Watchlist",
+    "notes": "Fits winter/holiday viewing well."
+  },
+  {
+    "id": "mov-112",
+    "title": "Anatomy of a Fall",
+    "year": 2023,
+    "genre": "Mystery",
+    "director": "Justine Triet",
+    "runtimeMinutes": 151,
+    "rating": 7.7,
+    "status": "Watching",
+    "notes": "Courtroom tension and strong lead performance."
+  }
+]
