@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import type { MouseEvent, ReactNode } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useWatchlistStore } from '../store/useWatchlistStore';
+
 
 interface LayoutProps {
   children: ReactNode;
@@ -9,10 +10,21 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   const authSession = useWatchlistStore((state) => state.authSession);
   const logout = useWatchlistStore((state) => state.logout);
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/login');
+  }
+
+  function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    document.getElementById('main-content')?.focus();
+  }
 
   return (
     <div className="app-shell">
-      <a href="#main-content" className="skip-link">
+      <a href="#main-content" className="skip-link" onClick={skipToMain}>
         Skip to main content
       </a>
 
@@ -33,14 +45,16 @@ export function Layout({ children }: LayoutProps) {
               Watchlist
             </NavLink>
 
-            <NavLink
-              to="/manage"
-              className={({ isActive }) =>
-                isActive ? 'nav-link nav-link--active' : 'nav-link'
-              }
-            >
-              Manage Movies
-            </NavLink>
+            {authSession && (
+              <NavLink
+                to="/manage"
+                className={({ isActive }) =>
+                  isActive ? 'nav-link nav-link--active' : 'nav-link'
+                }
+              >
+                Manage Movies
+              </NavLink>
+            )}
 
             {authSession ? (
               <div className="auth-controls">
@@ -48,7 +62,7 @@ export function Layout({ children }: LayoutProps) {
                 <button
                   type="button"
                   className="btn btn--outline btn--sm"
-                  onClick={logout}
+                  onClick={handleLogout}
                 >
                   Logout
                 </button>

@@ -3,6 +3,8 @@ import { Layout } from './components/Layout';
 import { MovieDetailPage } from './pages/MovieDetailPage';
 import { WatchlistPage } from './pages/WatchlistPage';
 import { LoginPage } from './pages/LoginPage';
+import { ProtectedRoute } from './components/ProtectedRoute';
+
 
 export function App() {
   return (
@@ -12,6 +14,9 @@ export function App() {
           <Route path="/" element={<WatchlistPage />} />
           <Route path="/movies/:id" element={<MovieDetailPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route element={<ProtectedRoute />}>
+              <Route path="/manage" element={<p>Manage page coming soon</p>} />
+          </Route>
         </Routes>
       </Layout>
     </HashRouter>
