@@ -1,6 +1,28 @@
 [
   {
     "id": "mov-101",
+    "title": "Inception",
+    "year": 2010,
+    "genre": "Sci-Fi",
+    "director": "Christopher Nolan",
+    "runtimeMinutes": 148,
+    "rating": 8.8,
+    "status": "Watched",
+    "notes": "Mind-bending English heist inside layered dreams."
+  },
+  {
+    "id": "mov-102",
+    "title": "Parasite",
+    "year": 2019,
+    "genre": "Thriller",
+    "director": "Bong Joon-ho",
+    "runtimeMinutes": 132,
+    "rating": 8.5,
+    "status": "Watched",
+    "notes": "Oscar-winning Korean dark comedy thriller."
+  },
+  {
+    "id": "mov-103",
     "title": "'96",
     "year": 2018,
     "genre": "Romance",
@@ -11,7 +33,40 @@
     "notes": "Rewatch for emotional reunion scenes and Govind Vasantha's score."
   },
   {
-    "id": "mov-102",
+    "id": "mov-104",
+    "title": "Machan",
+    "year": 2008,
+    "genre": "Comedy",
+    "director": "Uberto Pasolini",
+    "runtimeMinutes": 109,
+    "rating": 7.5,
+    "status": "Watched",
+    "notes": "Heartwarming Sinhala comedy-drama inspired by a true story."
+  },
+  {
+    "id": "mov-105",
+    "title": "3 Idiots",
+    "year": 2009,
+    "genre": "Comedy",
+    "director": "Rajkumar Hirani",
+    "runtimeMinutes": 170,
+    "rating": 8.4,
+    "status": "Watched",
+    "notes": "Hindi classic about friendship and university life."
+  },
+  {
+    "id": "mov-106",
+    "title": "Train to Busan",
+    "year": 2016,
+    "genre": "Action",
+    "director": "Yeon Sang-ho",
+    "runtimeMinutes": 118,
+    "rating": 7.6,
+    "status": "Watchlist",
+    "notes": "Fast-paced Korean survival thriller set on a train."
+  },
+  {
+    "id": "mov-107",
     "title": "Vikram Vedha",
     "year": 2017,
     "genre": "Thriller",
@@ -22,7 +77,29 @@
     "notes": "Sharp writing and memorable back-and-forth storytelling."
   },
   {
-    "id": "mov-103",
+    "id": "mov-108",
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "genre": "Drama",
+    "director": "Frank Darabont",
+    "runtimeMinutes": 142,
+    "rating": 9.3,
+    "status": "Watched",
+    "notes": "Timeless story of hope and perseverance."
+  },
+  {
+    "id": "mov-109",
+    "title": "Nidhanaya",
+    "year": 1972,
+    "genre": "Drama",
+    "director": "Lester James Peries",
+    "runtimeMinutes": 107,
+    "rating": 8.4,
+    "status": "Watchlist",
+    "notes": "Classic Sinhala cinema masterpiece."
+  },
+  {
+    "id": "mov-110",
     "title": "Kaithi",
     "year": 2019,
     "genre": "Action",
@@ -33,7 +110,29 @@
     "notes": "High-tension single-night action thriller."
   },
   {
-    "id": "mov-104",
+    "id": "mov-111",
+    "title": "Drishyam",
+    "year": 2013,
+    "genre": "Thriller",
+    "director": "Jeethu Joseph",
+    "runtimeMinutes": 160,
+    "rating": 8.3,
+    "status": "Watched",
+    "notes": "Clever Malayalam family thriller with a great twist."
+  },
+  {
+    "id": "mov-112",
+    "title": "Interstellar",
+    "year": 2014,
+    "genre": "Sci-Fi",
+    "director": "Christopher Nolan",
+    "runtimeMinutes": 169,
+    "rating": 8.7,
+    "status": "Watchlist",
+    "notes": "Visual masterpiece and unforgettable Hans Zimmer score."
+  },
+  {
+    "id": "mov-113",
     "title": "Asuran",
     "year": 2019,
     "genre": "Drama",
@@ -44,7 +143,18 @@
     "notes": "Powerful family drama; great lead performances."
   },
   {
-    "id": "mov-105",
+    "id": "mov-114",
+    "title": "Memories of Murder",
+    "year": 2003,
+    "genre": "Crime",
+    "director": "Bong Joon-ho",
+    "runtimeMinutes": 132,
+    "rating": 8.1,
+    "status": "Watchlist",
+    "notes": "Gripping Korean detective mystery based on true events."
+  },
+  {
+    "id": "mov-115",
     "title": "Super Deluxe",
     "year": 2019,
     "genre": "Drama",
@@ -55,7 +165,29 @@
     "notes": "Interwoven storylines; watch when I have extra time."
   },
   {
-    "id": "mov-106",
+    "id": "mov-116",
+    "title": "Ho Gaana Pokuna",
+    "year": 2015,
+    "genre": "Drama",
+    "director": "Indika Ferdinando",
+    "runtimeMinutes": 99,
+    "rating": 7.8,
+    "status": "Watchlist",
+    "notes": "Uplifting Sinhala story about village schoolchildren."
+  },
+  {
+    "id": "mov-117",
+    "title": "The Dark Knight",
+    "year": 2008,
+    "genre": "Action",
+    "director": "Christopher Nolan",
+    "runtimeMinutes": 152,
+    "rating": 9.0,
+    "status": "Watching",
+    "notes": "Halfway through a weekend rewatch."
+  },
+  {
+    "id": "mov-118",
     "title": "Soorarai Pottru",
     "year": 2020,
     "genre": "Drama",
@@ -66,7 +198,18 @@
     "notes": "Inspiring journey with strong pacing."
   },
   {
-    "id": "mov-107",
+    "id": "mov-119",
+    "title": "Oldboy",
+    "year": 2003,
+    "genre": "Thriller",
+    "director": "Park Chan-wook",
+    "runtimeMinutes": 120,
+    "rating": 8.3,
+    "status": "Watchlist",
+    "notes": "Iconic Korean mystery thriller with unforgettable cinematography."
+  },
+  {
+    "id": "mov-120",
     "title": "Vada Chennai",
     "year": 2018,
     "genre": "Crime",
@@ -77,7 +220,7 @@
     "notes": "Rich world-building and multi-chapter narrative."
   },
   {
-    "id": "mov-108",
+    "id": "mov-121",
     "title": "Ratsasan",
     "year": 2018,
     "genre": "Thriller",
@@ -88,7 +231,7 @@
     "notes": "Suspenseful investigation thriller for late-night viewing."
   },
   {
-    "id": "mov-109",
+    "id": "mov-122",
     "title": "Kannathil Muthamittal",
     "year": 2002,
     "genre": "Drama",
@@ -99,7 +242,7 @@
     "notes": "Moving story with classic music and visuals."
   },
   {
-    "id": "mov-110",
+    "id": "mov-123",
     "title": "Soodhu Kavvum",
     "year": 2013,
     "genre": "Comedy",
@@ -110,7 +253,7 @@
     "notes": "Lighthearted dark comedy pick."
   },
   {
-    "id": "mov-111",
+    "id": "mov-124",
     "title": "Maanagaram",
     "year": 2017,
     "genre": "Thriller",
@@ -121,7 +264,7 @@
     "notes": "Fast-paced intersecting plots in Chennai."
   },
   {
-    "id": "mov-112",
+    "id": "mov-125",
     "title": "Pariyerum Perumal",
     "year": 2018,
     "genre": "Drama",
@@ -132,3 +275,4 @@
     "notes": "Deeply impactful social drama to watch next."
   }
 ]
+
