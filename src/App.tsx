@@ -4,6 +4,8 @@ import { MovieDetailPage } from './pages/MovieDetailPage';
 import { WatchlistPage } from './pages/WatchlistPage';
 import { LoginPage } from './pages/LoginPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { ManagePage } from './pages/ManagePage';
+
 
 
 export function App() {
@@ -15,7 +17,7 @@ export function App() {
           <Route path="/movies/:id" element={<MovieDetailPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route element={<ProtectedRoute />}>
-              <Route path="/manage" element={<p>Manage page coming soon</p>} />
+          <Route path="/manage" element={<ManagePage/>} />
           </Route>
         </Routes>
       </Layout>
