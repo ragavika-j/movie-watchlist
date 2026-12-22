@@ -64,7 +64,7 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
     <section className="page watchlist-page" aria-labelledby="watchlist-heading">
       <div className="page-header">
         <div>
-          <h1 id="watchlist-heading">Tamil Movie Watchlist</h1>
+          <h1 id="watchlist-heading">Movie Watchlist</h1>
           <p className="page-subtitle">
             Browse, search, and filter movies or manage your personal list.
           </p>
