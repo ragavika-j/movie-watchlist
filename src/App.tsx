@@ -5,6 +5,7 @@ import { WatchlistPage } from './pages/WatchlistPage';
 import { LoginPage } from './pages/LoginPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { ManagePage } from './pages/ManagePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 
 
@@ -18,6 +19,7 @@ export function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route element={<ProtectedRoute />}>
           <Route path="/manage" element={<ManagePage/>} />
+          <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
       </Layout>
