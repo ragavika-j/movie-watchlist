@@ -19,7 +19,7 @@ export function Layout({ children }: LayoutProps) {
       <header className="site-header">
         <div className="site-header__inner">
           <Link to="/" className="brand-logo">
-            Tamil Watchlist
+            Movie Watchlist
           </Link>
 
           <nav className="site-nav" aria-label="Primary navigation">
