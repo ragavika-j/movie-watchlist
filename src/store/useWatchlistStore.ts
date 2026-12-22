@@ -175,7 +175,7 @@ export const useWatchlistStore = create<WatchlistState>((set, get) => ({
       return false;
     }
 
-    const mockToken = `mock-jwt.${btoa(`${cleanName}:demo-session`)}.sig`;
+    const mockToken = `mock-jwt.${btoa(encodeURIComponent(`${cleanName}:demo-session`))}.sig`;
     writeStoredToken(mockToken);
 
     set({
