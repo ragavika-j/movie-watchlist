@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useWatchlistStore } from '../store/useWatchlistStore';
 
@@ -44,7 +44,7 @@ export function LoginPage() {
     return <Navigate to="/" replace />;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     setTouched({ username: true, password: true });
     if (!isValid) {
