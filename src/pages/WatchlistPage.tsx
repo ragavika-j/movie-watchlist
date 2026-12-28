@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { MovieCard } from '../components/MovieCard';
+import { StateBox } from '../components/StateBox';
 import { useWatchlistStore } from '../store/useWatchlistStore';
 import type { Movie, WatchStatus } from '../types/movie';
 
@@ -27,6 +28,8 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
   const [movieToDelete, setMovieToDelete] = useState<Movie | null>(null);
 
   const showLoading = isLoading || !hasLoadedOnce;
+  const hasActiveFilters =
+    searchQuery !== '' || selectedGenre !== 'All' || selectedStatus !== 'All';
 
   useEffect(() => {
     void loadMovies();
@@ -52,6 +55,12 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
       return matchesQuery && matchesGenre && matchesStatus;
     });
   }, [movies, searchQuery, selectedGenre, selectedStatus]);
+
+  function resetFilters() {
+    setSearchQuery('');
+    setSelectedGenre('All');
+    setSelectedStatus('All');
+  }
 
   async function handleConfirmDelete() {
     if (!movieToDelete) {
@@ -129,15 +138,10 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
         </div>
       )}
 
-      {showLoading && (
-        <div className="state-box" role="status" aria-live="polite">
-          <p>Loading movies...</p>
-        </div>
-      )}
+      {showLoading && <StateBox variant="loading" message="Loading movies..." />}
 
       {!showLoading && loadError && (
-        <div className="state-box state-box--error" role="alert">
-          <p>Could not load movies: {loadError}</p>
+        <StateBox variant="error" message={`Could not load movies: ${loadError}`}>
           <button
             type="button"
             className="btn btn--primary"
@@ -145,26 +149,20 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
           >
             Try Again
           </button>
-        </div>
+        </StateBox>
       )}
 
       {!showLoading && !loadError && filteredMovies.length === 0 && (
-        <div className="state-box" role="status">
-          <p>No movies match your current search or filter criteria.</p>
-          {(searchQuery || selectedGenre !== 'All' || selectedStatus !== 'All') && (
-            <button
-              type="button"
-              className="btn btn--secondary"
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedGenre('All');
-                setSelectedStatus('All');
-              }}
-            >
+        <StateBox
+          variant="empty"
+          message="No movies match your current search or filter criteria."
+        >
+          {hasActiveFilters && (
+            <button type="button" className="btn btn--secondary" onClick={resetFilters}>
               Reset Filters
             </button>
           )}
-        </div>
+        </StateBox>
       )}
 
       {!showLoading && !loadError && filteredMovies.length > 0 && (
