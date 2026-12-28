@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 interface ConfirmDialogProps {
   isOpen: boolean;
@@ -21,34 +21,84 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const cancelButtonRef = useRef<HTMLButtonElement>(null);
+  const onCancelRef = useRef(onCancel);
+  const isProcessingRef = useRef(isProcessing);
+
+  useEffect(() => {
+    onCancelRef.current = onCancel;
+    isProcessingRef.current = isProcessing;
+  });
+
   useEffect(() => {
     if (!isOpen) {
       return;
     }
 
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    cancelButtonRef.current?.focus();
+
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !isProcessing) {
-        onCancel();
+      if (event.key === 'Escape' && !isProcessingRef.current) {
+        onCancelRef.current();
+        return;
+      }
+
+      if (event.key !== 'Tab') {
+        return;
+      }
+
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'button:not([disabled])'
+      );
+      if (!focusable || focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (!dialogRef.current?.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     }
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, isProcessing, onCancel]);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused?.isConnected) {
+        previouslyFocused.focus();
+      } else {
+        document.getElementById('main-content')?.focus();
+      }
+    };
+  }, [isOpen]);
 
   if (!isOpen) {
     return null;
   }
 
   return (
-    <div
-      className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="confirm-dialog-title"
-      aria-describedby="confirm-dialog-desc"
-    >
-      <div className="modal-card">
+    <div className="modal-backdrop">
+      <div
+        ref={dialogRef}
+        className="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-dialog-title"
+        aria-describedby="confirm-dialog-desc"
+      >
         <h2 id="confirm-dialog-title" className="modal-card__title">
           {title}
         </h2>
@@ -58,6 +108,7 @@ export function ConfirmDialog({
 
         <div className="modal-card__actions">
           <button
+            ref={cancelButtonRef}
             type="button"
             className="btn btn--secondary"
             onClick={onCancel}
@@ -78,4 +129,3 @@ export function ConfirmDialog({
     </div>
   );
 }
-
