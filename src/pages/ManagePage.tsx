@@ -123,6 +123,7 @@ export function ManagePage() {
       {isReady && (
         <>
           <MovieForm
+            key={editingMovie?.id ?? 'new'}
             initialMovie={editingMovie}
             isSubmitting={isSaving}
             onSubmit={handleSubmit}
