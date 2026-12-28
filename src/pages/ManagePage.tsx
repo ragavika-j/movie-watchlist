@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { MovieCard } from '../components/MovieCard';
 import { MovieForm } from '../components/MovieForm';
+import { StateBox } from '../components/StateBox';
 import { useWatchlistStore } from '../store/useWatchlistStore';
 import type { Movie, NewMovieInput } from '../types/movie';
 
@@ -35,7 +36,8 @@ export function ManagePage() {
     void loadMovies();
   }, [loadMovies]);
 
-  const isReady = hasLoadedOnce && !isLoading && !loadError;
+  const showLoading = isLoading || !hasLoadedOnce;
+  const isReady = !showLoading && !loadError;
   const editingMovie = movies.find((item) => item.id === editingId) ?? null;
   const isSaving = activeOperation === 'create' || activeOperation === 'update';
 
@@ -101,15 +103,10 @@ export function ManagePage() {
         </div>
       )}
 
-      {isLoading && (
-        <div className="state-box" role="status" aria-live="polite">
-          <p>Loading movies...</p>
-        </div>
-      )}
+      {showLoading && <StateBox variant="loading" message="Loading movies..." />}
 
-      {!isLoading && loadError && (
-        <div className="state-box state-box--error" role="alert">
-          <p>Could not load movies: {loadError}</p>
+      {!showLoading && loadError && (
+        <StateBox variant="error" message={`Could not load movies: ${loadError}`}>
           <button
             type="button"
             className="btn btn--primary"
@@ -117,7 +114,7 @@ export function ManagePage() {
           >
             Try Again
           </button>
-        </div>
+        </StateBox>
       )}
 
       {isReady && (
@@ -133,9 +130,10 @@ export function ManagePage() {
           <h2>Your movies ({movies.length})</h2>
 
           {movies.length === 0 ? (
-            <div className="state-box" role="status">
-              <p>Your watchlist is empty. Add your first movie using the form above.</p>
-            </div>
+            <StateBox
+              variant="empty"
+              message="Your watchlist is empty. Add your first movie using the form above."
+            />
           ) : (
             <div className="movie-grid">
               {movies.map((movie) => (
