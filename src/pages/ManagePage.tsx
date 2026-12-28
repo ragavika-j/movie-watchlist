@@ -66,8 +66,8 @@ export function ManagePage() {
     }
     const { id, title } = movieToDelete;
     const deleted = await removeMovie(id);
+    setMovieToDelete(null);
     if (deleted) {
-      setMovieToDelete(null);
       setNotice(`"${title}" was deleted.`);
     }
   }

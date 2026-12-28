@@ -13,6 +13,7 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
   const movies = useWatchlistStore((state) => state.movies);
   const isLoading = useWatchlistStore((state) => state.isLoading);
   const loadError = useWatchlistStore((state) => state.loadError);
+  const hasLoadedOnce = useWatchlistStore((state) => state.hasLoadedOnce);
   const activeOperation = useWatchlistStore((state) => state.activeOperation);
   const operationError = useWatchlistStore((state) => state.operationError);
   const authSession = useWatchlistStore((state) => state.authSession);
@@ -24,6 +25,8 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
   const [selectedGenre, setSelectedGenre] = useState('All');
   const [selectedStatus, setSelectedStatus] = useState<'All' | WatchStatus>('All');
   const [movieToDelete, setMovieToDelete] = useState<Movie | null>(null);
+
+  const showLoading = isLoading || !hasLoadedOnce;
 
   useEffect(() => {
     void loadMovies();
@@ -54,10 +57,8 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
     if (!movieToDelete) {
       return;
     }
-    const deleted = await removeMovie(movieToDelete.id);
-    if (deleted) {
-      setMovieToDelete(null);
-    }
+    await removeMovie(movieToDelete.id);
+    setMovieToDelete(null);
   }
 
   return (
@@ -128,13 +129,13 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
         </div>
       )}
 
-      {isLoading && (
+      {showLoading && (
         <div className="state-box" role="status" aria-live="polite">
           <p>Loading movies...</p>
         </div>
       )}
 
-      {!isLoading && loadError && (
+      {!showLoading && loadError && (
         <div className="state-box state-box--error" role="alert">
           <p>Could not load movies: {loadError}</p>
           <button
@@ -147,7 +148,7 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
         </div>
       )}
 
-      {!isLoading && !loadError && filteredMovies.length === 0 && (
+      {!showLoading && !loadError && filteredMovies.length === 0 && (
         <div className="state-box" role="status">
           <p>No movies match your current search or filter criteria.</p>
           {(searchQuery || selectedGenre !== 'All' || selectedStatus !== 'All') && (
@@ -166,7 +167,7 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
         </div>
       )}
 
-      {!isLoading && !loadError && filteredMovies.length > 0 && (
+      {!showLoading && !loadError && filteredMovies.length > 0 && (
         <div className="movie-grid">
           {filteredMovies.map((movie) => (
             <MovieCard

@@ -10,10 +10,13 @@ export function MovieDetailPage() {
   const movies = useWatchlistStore((state) => state.movies);
   const isLoading = useWatchlistStore((state) => state.isLoading);
   const loadError = useWatchlistStore((state) => state.loadError);
+  const hasLoadedOnce = useWatchlistStore((state) => state.hasLoadedOnce);
   const activeOperation = useWatchlistStore((state) => state.activeOperation);
+  const operationError = useWatchlistStore((state) => state.operationError);
   const authSession = useWatchlistStore((state) => state.authSession);
   const loadMovies = useWatchlistStore((state) => state.loadMovies);
   const removeMovie = useWatchlistStore((state) => state.removeMovie);
+  const clearOperationError = useWatchlistStore((state) => state.clearOperationError);
 
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -21,6 +24,7 @@ export function MovieDetailPage() {
     void loadMovies();
   }, [loadMovies]);
 
+  const showLoading = isLoading || !hasLoadedOnce;
   const movie = movies.find((item) => item.id === id);
 
   async function handleDelete() {
@@ -28,8 +32,8 @@ export function MovieDetailPage() {
       return;
     }
     const deleted = await removeMovie(movie.id);
+    setConfirmDelete(false);
     if (deleted) {
-      setConfirmDelete(false);
       navigate('/');
     }
   }
@@ -42,13 +46,22 @@ export function MovieDetailPage() {
         </Link>
       </div>
 
-      {isLoading && (
+      {operationError && (
+        <div className="alert alert--error" role="alert">
+          <span>{operationError}</span>
+          <button type="button" className="btn btn--sm" onClick={clearOperationError}>
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {showLoading && (
         <div className="state-box" role="status" aria-live="polite">
           <p>Loading movie details...</p>
         </div>
       )}
 
-      {!isLoading && loadError && (
+      {!showLoading && loadError && (
         <div className="state-box state-box--error" role="alert">
           <p>Unable to load movie details: {loadError}</p>
           <button
@@ -61,7 +74,7 @@ export function MovieDetailPage() {
         </div>
       )}
 
-      {!isLoading && !loadError && !movie && (
+      {!showLoading && !loadError && !movie && (
         <div className="state-box" role="alert">
           <h1 id="detail-heading">Movie Not Found</h1>
           <p>We could not find a movie matching ID &ldquo;{id}&rdquo;.</p>
@@ -71,7 +84,7 @@ export function MovieDetailPage() {
         </div>
       )}
 
-      {!isLoading && !loadError && movie && (
+      {!showLoading && !loadError && movie && (
         <article className="detail-card">
           <div className="detail-card__top">
             <span className={`status-badge status-badge--${movie.status.toLowerCase()}`}>
