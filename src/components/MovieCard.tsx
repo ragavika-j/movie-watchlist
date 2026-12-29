@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Movie } from '../types/movie';
+import { StatusBadge } from './StatusBadge';
 
 interface MovieCardProps {
   movie: Movie;
@@ -17,9 +18,7 @@ export function MovieCard({
   return (
     <article className="movie-card" aria-labelledby={`movie-title-${movie.id}`}>
       <div className="movie-card__header">
-        <span className={`status-badge status-badge--${movie.status.toLowerCase()}`}>
-          {movie.status}
-        </span>
+        <StatusBadge status={movie.status} />
         <span className="movie-card__rating" aria-label={`Rating ${movie.rating} out of 10`}>
           ★ {movie.rating.toFixed(1)}
         </span>

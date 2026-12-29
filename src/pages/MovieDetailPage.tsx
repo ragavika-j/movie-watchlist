@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { StateBox } from '../components/StateBox';
+import { StatusBadge } from '../components/StatusBadge';
 import { useWatchlistStore } from '../store/useWatchlistStore';
 
 export function MovieDetailPage() {
@@ -55,15 +57,10 @@ export function MovieDetailPage() {
         </div>
       )}
 
-      {showLoading && (
-        <div className="state-box" role="status" aria-live="polite">
-          <p>Loading movie details...</p>
-        </div>
-      )}
+      {showLoading && <StateBox variant="loading" message="Loading movie details..." />}
 
       {!showLoading && loadError && (
-        <div className="state-box state-box--error" role="alert">
-          <p>Unable to load movie details: {loadError}</p>
+        <StateBox variant="error" message={`Unable to load movie details: ${loadError}`}>
           <button
             type="button"
             className="btn btn--primary"
@@ -71,7 +68,7 @@ export function MovieDetailPage() {
           >
             Retry
           </button>
-        </div>
+        </StateBox>
       )}
 
       {!showLoading && !loadError && !movie && (
@@ -87,9 +84,7 @@ export function MovieDetailPage() {
       {!showLoading && !loadError && movie && (
         <article className="detail-card">
           <div className="detail-card__top">
-            <span className={`status-badge status-badge--${movie.status.toLowerCase()}`}>
-              {movie.status}
-            </span>
+            <StatusBadge status={movie.status} />
             <span className="detail-card__rating">★ {movie.rating.toFixed(1)} / 10</span>
           </div>
 
