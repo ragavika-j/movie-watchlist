@@ -1,5 +1,6 @@
 import { useState, type SyntheticEvent } from 'react';
 import type { Movie, NewMovieInput, WatchStatus } from '../types/movie';
+import { FormField } from './FormField';
 
 interface MovieFormProps {
   initialMovie?: Movie | null;
@@ -132,144 +133,114 @@ export function MovieForm({
     <form className="movie-form" onSubmit={handleSubmit} noValidate>
       <h2>{initialMovie ? `Edit "${initialMovie.title}"` : 'Add a Movie to Watchlist'}</h2>
 
-      <div className="form-field">
-        <label htmlFor="movie-title">Title *</label>
-        <input
-          id="movie-title"
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          onBlur={() => touch('title')}
-          aria-invalid={Boolean(fieldError('title'))}
-          aria-describedby={fieldError('title') ? 'error-title' : undefined}
-        />
-        {fieldError('title') && (
-          <span id="error-title" className="form-error" role="alert">
-            {fieldError('title')}
-          </span>
+      <FormField id="movie-title" label="Title *" error={fieldError('title')}>
+        {(controlProps) => (
+          <input
+            {...controlProps}
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onBlur={() => touch('title')}
+          />
         )}
+      </FormField>
+
+      <div className="form-row">
+        <FormField id="movie-year" label="Release Year *" error={fieldError('year')}>
+          {(controlProps) => (
+            <input
+              {...controlProps}
+              type="number"
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+              onBlur={() => touch('year')}
+            />
+          )}
+        </FormField>
+
+        <FormField
+          id="movie-runtime"
+          label="Runtime (minutes) *"
+          error={fieldError('runtimeMinutes')}
+        >
+          {(controlProps) => (
+            <input
+              {...controlProps}
+              type="number"
+              value={runtimeMinutes}
+              onChange={(e) => setRuntimeMinutes(e.target.value)}
+              onBlur={() => touch('runtimeMinutes')}
+            />
+          )}
+        </FormField>
+
+        <FormField id="movie-rating" label="Rating (0–10) *" error={fieldError('rating')}>
+          {(controlProps) => (
+            <input
+              {...controlProps}
+              type="number"
+              step="0.1"
+              value={rating}
+              onChange={(e) => setRating(e.target.value)}
+              onBlur={() => touch('rating')}
+            />
+          )}
+        </FormField>
       </div>
 
       <div className="form-row">
-        <div className="form-field">
-          <label htmlFor="movie-year">Release Year *</label>
-          <input
-            id="movie-year"
-            type="number"
-            value={year}
-            onChange={(e) => setYear(e.target.value)}
-            onBlur={() => touch('year')}
-            aria-invalid={Boolean(fieldError('year'))}
-            aria-describedby={fieldError('year') ? 'error-year' : undefined}
-          />
-          {fieldError('year') && (
-            <span id="error-year" className="form-error" role="alert">
-              {fieldError('year')}
-            </span>
+        <FormField id="movie-genre" label="Genre *" error={fieldError('genre')}>
+          {(controlProps) => (
+            <input
+              {...controlProps}
+              type="text"
+              placeholder="e.g. Drama, Thriller"
+              value={genre}
+              onChange={(e) => setGenre(e.target.value)}
+              onBlur={() => touch('genre')}
+            />
           )}
-        </div>
+        </FormField>
 
-        <div className="form-field">
-          <label htmlFor="movie-runtime">Runtime (minutes) *</label>
-          <input
-            id="movie-runtime"
-            type="number"
-            value={runtimeMinutes}
-            onChange={(e) => setRuntimeMinutes(e.target.value)}
-            onBlur={() => touch('runtimeMinutes')}
-            aria-invalid={Boolean(fieldError('runtimeMinutes'))}
-            aria-describedby={fieldError('runtimeMinutes') ? 'error-runtime' : undefined}
-          />
-          {fieldError('runtimeMinutes') && (
-            <span id="error-runtime" className="form-error" role="alert">
-              {fieldError('runtimeMinutes')}
-            </span>
+        <FormField id="movie-director" label="Director *" error={fieldError('director')}>
+          {(controlProps) => (
+            <input
+              {...controlProps}
+              type="text"
+              value={director}
+              onChange={(e) => setDirector(e.target.value)}
+              onBlur={() => touch('director')}
+            />
           )}
-        </div>
+        </FormField>
 
-        <div className="form-field">
-          <label htmlFor="movie-rating">Rating (0–10) *</label>
-          <input
-            id="movie-rating"
-            type="number"
-            step="0.1"
-            value={rating}
-            onChange={(e) => setRating(e.target.value)}
-            onBlur={() => touch('rating')}
-            aria-invalid={Boolean(fieldError('rating'))}
-            aria-describedby={fieldError('rating') ? 'error-rating' : undefined}
-          />
-          {fieldError('rating') && (
-            <span id="error-rating" className="form-error" role="alert">
-              {fieldError('rating')}
-            </span>
+        <FormField id="movie-status" label="Status">
+          {(controlProps) => (
+            <select
+              {...controlProps}
+              value={status}
+              onChange={(e) => setStatus(e.target.value as WatchStatus)}
+            >
+              {STATUS_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
           )}
-        </div>
+        </FormField>
       </div>
 
-      <div className="form-row">
-        <div className="form-field">
-          <label htmlFor="movie-genre">Genre *</label>
-          <input
-            id="movie-genre"
-            type="text"
-            placeholder="e.g. Drama, Thriller"
-            value={genre}
-            onChange={(e) => setGenre(e.target.value)}
-            onBlur={() => touch('genre')}
-            aria-invalid={Boolean(fieldError('genre'))}
-            aria-describedby={fieldError('genre') ? 'error-genre' : undefined}
+      <FormField id="movie-notes" label="Notes">
+        {(controlProps) => (
+          <textarea
+            {...controlProps}
+            rows={3}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
           />
-          {fieldError('genre') && (
-            <span id="error-genre" className="form-error" role="alert">
-              {fieldError('genre')}
-            </span>
-          )}
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="movie-director">Director *</label>
-          <input
-            id="movie-director"
-            type="text"
-            value={director}
-            onChange={(e) => setDirector(e.target.value)}
-            onBlur={() => touch('director')}
-            aria-invalid={Boolean(fieldError('director'))}
-            aria-describedby={fieldError('director') ? 'error-director' : undefined}
-          />
-          {fieldError('director') && (
-            <span id="error-director" className="form-error" role="alert">
-              {fieldError('director')}
-            </span>
-          )}
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="movie-status">Status</label>
-          <select
-            id="movie-status"
-            value={status}
-            onChange={(e) => setStatus(e.target.value as WatchStatus)}
-          >
-            {STATUS_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="movie-notes">Notes</label>
-        <textarea
-          id="movie-notes"
-          rows={3}
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-        />
-      </div>
+        )}
+      </FormField>
 
       {!isValid && (
         <p className="form-hint">Complete all required fields (*) correctly to enable saving.</p>

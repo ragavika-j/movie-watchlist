@@ -1,5 +1,6 @@
 import { useState, type SyntheticEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { FormField } from '../components/FormField';
 import { useWatchlistStore } from '../store/useWatchlistStore';
 
 interface LoginErrors {
@@ -63,43 +64,39 @@ export function LoginPage() {
       </p>
 
       <form className="movie-form" onSubmit={handleSubmit} noValidate>
-        <div className="form-field">
-          <label htmlFor="login-username">Username *</label>
-          <input
-            id="login-username"
-            type="text"
-            autoComplete="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            onBlur={() => setTouched((t) => ({ ...t, username: true }))}
-            aria-invalid={touched.username && Boolean(errors.username)}
-            aria-describedby={touched.username && errors.username ? 'error-username' : undefined}
-          />
-          {touched.username && errors.username && (
-            <span id="error-username" className="form-error" role="alert">
-              {errors.username}
-            </span>
+        <FormField
+          id="login-username"
+          label="Username *"
+          error={touched.username ? errors.username : undefined}
+        >
+          {(controlProps) => (
+            <input
+              {...controlProps}
+              type="text"
+              autoComplete="username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              onBlur={() => setTouched((t) => ({ ...t, username: true }))}
+            />
           )}
-        </div>
+        </FormField>
 
-        <div className="form-field">
-          <label htmlFor="login-password">Demo passcode *</label>
-          <input
-            id="login-password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            onBlur={() => setTouched((t) => ({ ...t, password: true }))}
-            aria-invalid={touched.password && Boolean(errors.password)}
-            aria-describedby={touched.password && errors.password ? 'error-password' : undefined}
-          />
-          {touched.password && errors.password && (
-            <span id="error-password" className="form-error" role="alert">
-              {errors.password}
-            </span>
+        <FormField
+          id="login-password"
+          label="Demo passcode *"
+          error={touched.password ? errors.password : undefined}
+        >
+          {(controlProps) => (
+            <input
+              {...controlProps}
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              onBlur={() => setTouched((t) => ({ ...t, password: true }))}
+            />
           )}
-        </div>
+        </FormField>
 
         <div className="form-actions">
           <button type="submit" className="btn btn--primary" disabled={!isValid}>
