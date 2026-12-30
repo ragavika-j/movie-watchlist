@@ -2,7 +2,6 @@ import type { MouseEvent, ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useWatchlistStore } from '../store/useWatchlistStore';
 
-
 interface LayoutProps {
   children: ReactNode;
 }
@@ -80,6 +79,10 @@ export function Layout({ children }: LayoutProps) {
           </nav>
         </div>
       </header>
+
+      <div className="refresh-notice" role="note">
+        Changes made to movies are stored in memory only and reset when you refresh the page.
+      </div>
 
       <main id="main-content" className="site-main" tabIndex={-1}>
         {children}
