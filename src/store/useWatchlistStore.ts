@@ -38,28 +38,39 @@ interface WatchlistState {
 }
 
 const TOKEN_STORAGE_KEY = 'watchlist_mock_token';
+const USERNAME_STORAGE_KEY = 'watchlist_mock_username';
 
-function readStoredToken(): string | null {
+function readStoredSession(): AuthSession | null {
   try {
-    return window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    const token = window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    if (!token) {
+      return null;
+    }
+    const storedName = window.sessionStorage.getItem(USERNAME_STORAGE_KEY)?.trim();
+    return {
+      userName: storedName || 'Movie Fan',
+      token,
+    };
   } catch {
     return null;
   }
 }
 
-function writeStoredToken(token: string | null): void {
+function writeStoredSession(session: AuthSession | null): void {
   try {
-    if (token) {
-      window.sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+    if (session) {
+      window.sessionStorage.setItem(TOKEN_STORAGE_KEY, session.token);
+      window.sessionStorage.setItem(USERNAME_STORAGE_KEY, session.userName);
     } else {
       window.sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+      window.sessionStorage.removeItem(USERNAME_STORAGE_KEY);
     }
   } catch {
     // Ignore storage access errors in restricted browser contexts
   }
 }
 
-const initialToken = readStoredToken();
+const initialSession = readStoredSession();
 
 export const useWatchlistStore = create<WatchlistState>((set, get) => ({
   movies: [],
@@ -70,9 +81,7 @@ export const useWatchlistStore = create<WatchlistState>((set, get) => ({
   activeOperation: null,
   operationError: null,
 
-  authSession: initialToken
-    ? { userName: 'Movie Fan', token: initialToken }
-    : null,
+  authSession: initialSession,
   authError: null,
 
   loadMovies: async (forceReload = false) => {
@@ -176,17 +185,18 @@ export const useWatchlistStore = create<WatchlistState>((set, get) => ({
     }
 
     const mockToken = `mock-jwt.${btoa(encodeURIComponent(`${cleanName}:demo-session`))}.sig`;
-    writeStoredToken(mockToken);
+    const nextSession: AuthSession = { userName: cleanName, token: mockToken };
+    writeStoredSession(nextSession);
 
     set({
-      authSession: { userName: cleanName, token: mockToken },
+      authSession: nextSession,
       authError: null,
     });
     return true;
   },
 
   logout: () => {
-    writeStoredToken(null);
+    writeStoredSession(null);
     set({
       authSession: null,
       authError: null,

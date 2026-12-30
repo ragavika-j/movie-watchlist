@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { MovieCard } from '../components/MovieCard';
 import { MovieForm } from '../components/MovieForm';
@@ -13,8 +13,12 @@ interface ManageLocationState {
 
 export function ManagePage() {
   const location = useLocation();
-  const initialEditId =
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const queryEditId = searchParams.get('edit');
+  const stateEditId =
     (location.state as ManageLocationState | null)?.editMovieId ?? null;
+  const initialEditId = queryEditId || stateEditId;
 
   const movies = useWatchlistStore((state) => state.movies);
   const isLoading = useWatchlistStore((state) => state.isLoading);
@@ -29,6 +33,7 @@ export function ManagePage() {
   const clearOperationError = useWatchlistStore((state) => state.clearOperationError);
 
   const [editingId, setEditingId] = useState<string | null>(initialEditId);
+  const [dismissedQueryEditId, setDismissedQueryEditId] = useState<string | null>(null);
   const [movieToDelete, setMovieToDelete] = useState<Movie | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -36,10 +41,25 @@ export function ManagePage() {
     void loadMovies();
   }, [loadMovies]);
 
+  const queryOverrideId =
+    queryEditId && queryEditId !== dismissedQueryEditId ? queryEditId : null;
+  const activeEditingId = queryOverrideId ?? editingId;
+  const editingMovie = movies.find((item) => item.id === activeEditingId) ?? null;
   const showLoading = isLoading || !hasLoadedOnce;
   const isReady = !showLoading && !loadError;
-  const editingMovie = movies.find((item) => item.id === editingId) ?? null;
   const isSaving = activeOperation === 'create' || activeOperation === 'update';
+
+  function clearEditSelection() {
+    if (queryEditId) {
+      setDismissedQueryEditId(queryEditId);
+    }
+    setEditingId(null);
+    if (searchParams.has('edit')) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete('edit');
+      setSearchParams(nextParams, { replace: true });
+    }
+  }
 
   async function handleSubmit(data: NewMovieInput): Promise<boolean> {
     setNotice(null);
@@ -51,13 +71,14 @@ export function ManagePage() {
       setNotice(
         editingMovie ? `"${data.title}" was updated.` : `"${data.title}" was added.`
       );
-      setEditingId(null);
+      clearEditSelection();
     }
     return succeeded;
   }
 
   function handleEdit(movie: Movie) {
     setNotice(null);
+    setDismissedQueryEditId(null);
     setEditingId(movie.id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -70,6 +91,9 @@ export function ManagePage() {
     const deleted = await removeMovie(id);
     setMovieToDelete(null);
     if (deleted) {
+      if (activeEditingId === id) {
+        clearEditSelection();
+      }
       setNotice(`"${title}" was deleted.`);
     }
   }
@@ -124,7 +148,7 @@ export function ManagePage() {
             initialMovie={editingMovie}
             isSubmitting={isSaving}
             onSubmit={handleSubmit}
-            onCancel={editingMovie ? () => setEditingId(null) : undefined}
+            onCancel={editingMovie ? clearEditSelection : undefined}
           />
 
           <h2>Your movies ({movies.length})</h2>

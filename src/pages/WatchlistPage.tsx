@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { MovieCard } from '../components/MovieCard';
 import { StateBox } from '../components/StateBox';
@@ -11,6 +11,8 @@ interface WatchlistPageProps {
 }
 
 export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
+  const navigate = useNavigate();
+
   const movies = useWatchlistStore((state) => state.movies);
   const isLoading = useWatchlistStore((state) => state.isLoading);
   const loadError = useWatchlistStore((state) => state.loadError);
@@ -28,8 +30,6 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
   const [movieToDelete, setMovieToDelete] = useState<Movie | null>(null);
 
   const showLoading = isLoading || !hasLoadedOnce;
-  const hasActiveFilters =
-    searchQuery !== '' || selectedGenre !== 'All' || selectedStatus !== 'All';
 
   useEffect(() => {
     void loadMovies();
@@ -40,6 +40,13 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
     return ['All', ...Array.from(unique).sort()];
   }, [movies]);
 
+  // F4: Derive effective genre without calling setState inside useEffect
+  const activeGenre =
+    selectedGenre !== 'All' && !genres.includes(selectedGenre) ? 'All' : selectedGenre;
+
+  const hasActiveFilters =
+    searchQuery !== '' || activeGenre !== 'All' || selectedStatus !== 'All';
+
   const filteredMovies = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return movies.filter((movie) => {
@@ -49,12 +56,12 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
         movie.director.toLowerCase().includes(q) ||
         movie.genre.toLowerCase().includes(q);
 
-      const matchesGenre = selectedGenre === 'All' || movie.genre === selectedGenre;
+      const matchesGenre = activeGenre === 'All' || movie.genre === activeGenre;
       const matchesStatus = selectedStatus === 'All' || movie.status === selectedStatus;
 
       return matchesQuery && matchesGenre && matchesStatus;
     });
-  }, [movies, searchQuery, selectedGenre, selectedStatus]);
+  }, [movies, searchQuery, activeGenre, selectedStatus]);
 
   function resetFilters() {
     setSearchQuery('');
@@ -62,12 +69,29 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
     setSelectedStatus('All');
   }
 
+  function handleEditMovie(movie: Movie) {
+    if (onSelectEdit) {
+      onSelectEdit(movie);
+      return;
+    }
+    navigate(`/manage?edit=${encodeURIComponent(movie.id)}`);
+  }
+
   async function handleConfirmDelete() {
     if (!movieToDelete) {
       return;
     }
-    await removeMovie(movieToDelete.id);
+    const target = movieToDelete;
+    const deleted = await removeMovie(target.id);
     setMovieToDelete(null);
+
+    if (
+      deleted &&
+      selectedGenre === target.genre &&
+      !movies.some((movie) => movie.id !== target.id && movie.genre === target.genre)
+    ) {
+      setSelectedGenre('All');
+    }
   }
 
   return (
@@ -103,7 +127,7 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
           <label htmlFor="filter-genre">Genre</label>
           <select
             id="filter-genre"
-            value={selectedGenre}
+            value={activeGenre}
             onChange={(e) => setSelectedGenre(e.target.value)}
           >
             {genres.map((genre) => (
@@ -172,7 +196,7 @@ export function WatchlistPage({ onSelectEdit }: WatchlistPageProps) {
               key={movie.id}
               movie={movie}
               isAuthenticated={Boolean(authSession)}
-              onEdit={onSelectEdit}
+              onEdit={handleEditMovie}
               onDelete={(target) => setMovieToDelete(target)}
             />
           ))}
