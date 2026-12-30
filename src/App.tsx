@@ -7,8 +7,6 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { ManagePage } from './pages/ManagePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-
-
 export function App() {
   return (
     <HashRouter>
@@ -17,10 +15,12 @@ export function App() {
           <Route path="/" element={<WatchlistPage />} />
           <Route path="/movies/:id" element={<MovieDetailPage />} />
           <Route path="/login" element={<LoginPage />} />
+
           <Route element={<ProtectedRoute />}>
-          <Route path="/manage" element={<ManagePage/>} />
-          <Route path="*" element={<NotFoundPage />} />
+            <Route path="/manage" element={<ManagePage />} />
           </Route>
+
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Layout>
     </HashRouter>
